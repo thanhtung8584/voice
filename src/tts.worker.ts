@@ -1,0 +1,3 @@
+import * as tts from '@mintplex-labs/piper-tts-web';
+import {mergeWav} from './audio.mjs';
+self.onmessage=async(e:MessageEvent<{chunks:string[],voiceId:string,speed:number}>)=>{try{const {chunks,voiceId,speed}=e.data;const blobs:Blob[]=[];for(let i=0;i<chunks.length;i++){self.postMessage({kind:'status',text:`Đang tổng hợp đoạn ${i+1}/${chunks.length}`,done:i,total:chunks.length});const wav=await tts.predict({text:chunks[i],voiceId},p=>self.postMessage({kind:'download',text:`Đang tải mô hình: ${p.total?Math.round(p.loaded*100/p.total):0}%`}));blobs.push(wav);}const wav=await mergeWav(blobs,speed);self.postMessage({kind:'done',wav});}catch(e){self.postMessage({kind:'error',text:e instanceof Error?e.message:String(e)});}};
