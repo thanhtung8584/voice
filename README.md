@@ -12,3 +12,6 @@ Không đặt trần ký tự hoặc lượt. Chia đoạn 180 code point để 
 
 ## Kiểm thử
 node tests/check.cjs kiểm tra bảo toàn văn bản dài và ghép WAV giả lập. Không thể cài npm trong môi trường tạo gói do DNS; chưa build, chưa chạy giọng thật, chưa xác minh hiệu năng. Không coi đây là bản nghiệm thu.
+
+### v2.0.1 — thử nghiệm sửa lỗi CDN ONNX
+Build sao chép runtime từ dependency đã cài và đổi URL CDN trong bundle thành URL cùng origin. Build dừng nếu không tìm thấy tài nguyên hoặc URL cần sửa. Chưa kiểm chứng với npm thực tế; mô hình giọng vẫn tải ngoài. Không xóa repository khi cập nhật.
