@@ -1,17 +1,8 @@
-# LTT Voice 2.0 — bản thử nghiệm
-Một bộ máy Piper, không backend, không API key. Giao diện tiếng Việt. Kế thừa favicon LTT từ v1.1.1.
+# LTT Voice v2.1 RC1 — bản kỹ thuật chưa nghiệm thu
+Kế thừa ZIP v2.0.1. Chỉ còn Ngoc Ngan, Thien Tam, TV12, Bông Cúc. Không kèm trọng số: chưa xác minh giấy phép kho gốc và chưa tải được mô hình. Không có giọng thay thế. Nạp riêng cặp ONNX/JSON đúng giọng qua mục Nạp mô hình để kiểm thử riêng; dữ liệu lưu OPFS. Chỉ sử dụng file có quyền sử dụng. Không phát hành công khai trọng số chưa được cấp phép.
 
-## Triển khai
-Thay toàn bộ mã nguồn cũ (xóa src cũ, server.ts và package-lock cũ nếu có). GitHub Pages > Source > GitHub Actions. Workflow cài npm, kiểm tra kiểu, test và build. Node 22. Có thể chạy npm install rồi npm run dev tại máy cá nhân.
+## Chạy thử
+Node 22: npm install; npm run lint; node tests/check.cjs; npm run build; npm run preview. GitHub Pages: upload nội dung ZIP vào repo thử nghiệm, Settings > Pages > GitHub Actions. Không ghi đè bản đang hoạt động trước khi nghiệm thu.
 
-## Giọng đọc
-Dùng @mintplex-labs/piper-tts-web 1.0.5 (MIT), tải mô hình theo voiceId từ catalog thư viện, lưu trên thiết bị theo cơ chế thư viện. Không đóng gói trọng số ONNX/WASM riêng trong ZIP; lần đầu cần mạng. Chưa xác minh các voiceId trong phiên bản thư viện thực tế hoặc giấy phép từng mô hình; kiểm tra trước khi phân phối lại trọng số. Nguồn: https://github.com/Mintplex-Labs/piper-tts-web và https://huggingface.co/rhasspy/piper-voices .
-
-## Giới hạn thực tế
-Không đặt trần ký tự hoặc lượt. Chia đoạn 180 code point để xử lý tuần tự trong Worker. WAV chỉ xuất sau khi toàn bộ đoạn hoàn thành. Dừng sẽ hủy phiên hiện tại. Tốc độ được thực hiện bằng thay đổi sample rate WAV (đổi cả cao độ). Bộ nhớ và định dạng WAV 4 GB vẫn là giới hạn vật lý. Chưa có IndexedDB cho âm thanh hoặc chuẩn hóa số tiếng Việt chuyên sâu.
-
-## Kiểm thử
-node tests/check.cjs kiểm tra bảo toàn văn bản dài và ghép WAV giả lập. Không thể cài npm trong môi trường tạo gói do DNS; chưa build, chưa chạy giọng thật, chưa xác minh hiệu năng. Không coi đây là bản nghiệm thu.
-
-### v2.0.1 — thử nghiệm sửa lỗi CDN ONNX
-Build sao chép runtime từ dependency đã cài và đổi URL CDN trong bundle thành URL cùng origin. Build dừng nếu không tìm thấy tài nguyên hoặc URL cần sửa. Chưa kiểm chứng với npm thực tế; mô hình giọng vẫn tải ngoài. Không xóa repository khi cập nhật.
+## Trạng thái
+Đã kiểm thử bảo toàn văn bản và ghép WAV bằng Node. Chưa cài được npm do môi trường không có mạng. Chưa xác minh API PATH_MAP/HF_BASE của bản npm 1.0.5; adapter dựa trên mã nguồn upstream hiện công khai. Chưa chạy build, chưa kiểm thử âm vị thực tế, chưa đo tốc độ. Phát cuốn chiếu là hàng đợi WAV, có thể ngắt giữa đoạn. Chưa có MP3, bộ chuẩn hóa tiếng Việt hoặc kế thừa mã NGHI-TTS. Chưa bảo đảm toàn bộ tài nguyên phonemizer chạy offline; script chỉ xử lý ONNX runtime. Chưa xóa cache cũ trên thiết bị. Không phải bản phát hành production.
